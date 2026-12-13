@@ -29,12 +29,15 @@ $$
 f_s=\frac{1}{\Delta t}.
 $$ {#eq-dtft-sampling-frequency}
 
-Для дальнейшего вывода предполагается, что последовательность
-абсолютно суммируема:
+Последовательность $s[n]$ называется **абсолютно суммируемой**,
+если сумма абсолютных значений всех её отсчётов конечна:
 
 $$
 \sum_{n=-\infty}^{\infty}|s[n]|<\infty.
 $$ {#eq-dtft-absolute-summability}
+
+Для дальнейшего вывода будем предполагать, что последовательность
+$s[n]$ удовлетворяет этому условию.
 
 Абсолютная суммируемость обеспечивает абсолютную и равномерную
 сходимость ряда, задающего спектральную функцию, поэтому эта
@@ -71,7 +74,7 @@ S_\delta(\omega)=
 \int_{-\infty}^{\infty}s_\delta(t)e^{-j\omega t}\,dt,
 $$ {#eq-dtft-continuous-transform}
 
-где $\omega=2\pi f$ — круговая частота, измеряемая в рад/с,
+где $\omega=2\pi f$ — угловая частота, измеряемая в рад/с,
 $f$ — частота в герцах, а $j$ — мнимая единица, $j^2=-1$.
 
 Подстановка импульсного представления даёт
@@ -129,7 +132,7 @@ $$ {#eq-dtft-physical-frequency}
 ### Периодичность спектра
 
 Рассмотрим, как изменяется спектр @eq-dtft-physical-frequency
-при увеличении круговой частоты $\omega$ на величину
+при увеличении угловой частоты $\omega$ на величину
 $2\pi/\Delta t$:
 
 $$
@@ -161,18 +164,18 @@ $$
 \omega_s=\frac{2\pi}{\Delta t}=2\pi f_s
 $$
 
-является периодом спектра по круговой частоте. В герцах период
+является периодом спектра по угловой частоте. В герцах период
 спектра равен частоте дискретизации $f_s$.
 
 Периодичность возникает вследствие дискретности времени:
-комплексные экспоненты, круговые частоты которых отличаются
+комплексные экспоненты, угловые частоты которых отличаются
 на целое кратное $\omega_s$, имеют одинаковые значения
 во всех точках дискретизации.
 
-### Нормированная круговая частота
+### Нормированная угловая частота
 
 Для описания спектра независимо от конкретного шага дискретизации
-вводится нормированная круговая частота $\Omega$:
+вводится нормированная угловая частота $\Omega$:
 
 $$
 \Omega=\omega\Delta t
@@ -180,7 +183,7 @@ $$
 =\frac{2\pi f}{f_s}.
 $$ {#eq-dtft-normalized-frequency}
 
-Нормированная круговая частота измеряется в радианах на отсчёт
+Нормированная угловая частота измеряется в радианах на отсчёт
 и характеризует изменение фазы комплексной экспоненты между
 двумя соседними отсчётами.
 
@@ -205,12 +208,7 @@ $$ {#eq-dtft-direct}
 следующим образом:
 
 $$
-\begin{aligned}
-S(\Omega+2\pi)
-&=\sum_{n=-\infty}^{\infty}s[n]e^{-j(\Omega+2\pi)n}\\
-&=\sum_{n=-\infty}^{\infty}s[n]e^{-j\Omega n}e^{-j2\pi n}\\
-&=S(\Omega).
-\end{aligned}
+S(\Omega+2\pi)=\sum_{n=-\infty}^{\infty}s[n]e^{-j(\Omega+2\pi)n}=\sum_{n=-\infty}^{\infty}s[n]e^{-j\Omega n}e^{-j2\pi n}=S(\Omega).
 $$ {#eq-dtft-periodicity}
 
 Следовательно, $2\pi$ является периодом ДВПФ любой абсолютно
@@ -226,8 +224,8 @@ $$
 $$
 
 Граничные частоты $-f_s/2$ и $f_s/2$ эквивалентны вследствие
-периодичности спектра. Частота $f_s/2$ называется частотой
-Найквиста.
+периодичности спектра. Частота $f_s/2$ называется
+**частотой Найквиста**.
 
 ::: {.callout-note}
 ## Дискретность времени и периодичность спектра
@@ -267,8 +265,7 @@ $$
 с периодом $2\pi$ имеет вид
 
 $$
-S(\Omega)=
-\sum_{k=-\infty}^{\infty}c_k e^{jk\Omega},
+S(\Omega)=\sum_{k=-\infty}^{\infty}c_k e^{jk\Omega},
 $$ {#eq-dtft-spectrum-series}
 
 где $k$ — целочисленный номер гармоники ряда, а $c_k$ —
@@ -348,17 +345,7 @@ $$
 При $n\ne m$ интеграл вычисляется следующим образом:
 
 $$
-\begin{aligned}
-I_{mn}
-&=\frac{1}{2\pi}
-\left[
-\frac{e^{j\Omega(n-m)}}{j(n-m)}
-\right]_{-\pi}^{\pi}\\
-&=\frac{e^{j\pi(n-m)}-e^{-j\pi(n-m)}}
-{2\pi j(n-m)}\\
-&=\frac{\sin\bigl(\pi(n-m)\bigr)}
-{\pi(n-m)}=0.
-\end{aligned}
+I_{mn}=\frac{1}{2\pi}\left[\frac{e^{j\Omega(n-m)}}{j(n-m)}\right]_{-\pi}^{\pi}=\frac{e^{j\pi(n-m)}-e^{-j\pi(n-m)}}{2\pi j(n-m)}=\frac{\sin\bigl(\pi(n-m)\bigr)}{\pi(n-m)}=0.
 $$
 
 Последнее равенство выполняется, поскольку $n-m$ является
@@ -478,7 +465,7 @@ $$ {#eq-dtft-inverse-general}
 | Аргумент | $n\in\mathbb{Z}$ | $\Omega\in\mathbb{R}$ |
 | Представление | $s[n]$ | $S(\Omega)$ |
 | Характер аргумента | Дискретный | Непрерывный |
-| Периодичность | Не обязательна | $2\pi$ |
+| Периодичность | Непериодическая, кроме нулевой последовательности | $2\pi$ является периодом; для нулевого спектра любое положительное число является периодом |
 
 Дискретно-временное преобразование Фурье следует отличать
 от дискретного преобразования Фурье (Discrete Fourier
@@ -489,8 +476,7 @@ $s[0],\ldots,s[N-1]$ и равной нулю за пределами этого
 N-точечное ДПФ имеет вид
 
 $$
-X[k]=
-\sum_{n=0}^{N-1}s[n]e^{-j2\pi kn/N},
+S[k]=\sum_{n=0}^{N-1}s[n]e^{-j2\pi kn/N},
 \qquad k=0,\ldots,N-1.
 $$
 
@@ -498,7 +484,7 @@ $$
 частотной сетке:
 
 $$
-X[k]=S\left(\frac{2\pi k}{N}\right).
+S[k]=S\left(\frac{2\pi k}{N}\right).
 $$
 
 Следовательно, ДПФ представляет собой конечный набор
@@ -516,7 +502,7 @@ $$
 s[n]=
 \begin{cases}
 1, & -1\leq n\leq 1,\\
-0, & \text{иначе}.
+0, & |n|>1.
 \end{cases}
 $$ {#eq-dtft-example-signal}
 
@@ -526,13 +512,14 @@ $$ {#eq-dtft-example-signal}
 ```{python}
 #| label: fig-dtft-original-signal
 #| fig-cap: "Дискретный прямоугольный импульс"
+#| echo: false
 import numpy as np
 import matplotlib.pyplot as plt
 
 n = np.arange(-3, 4)
 samples = (np.abs(n) <= 1).astype(float)
 
-with plt.rc_context({"font.size": 16, "lines.linewidth": 1.8}):
+with plt.rc_context({"font.size": 12, "lines.linewidth": 1.8}):
     fig, ax = plt.subplots(figsize=(6, 2.6))
     ax.stem(n, samples, basefmt="k-")
     ax.set_xlabel("номер отсчёта $n$")
@@ -550,12 +537,7 @@ with plt.rc_context({"font.size": 16, "lines.linewidth": 1.8}):
 к конечной сумме:
 
 $$
-\begin{aligned}
-S(\Omega)
-&=\sum_{n=-1}^{1}e^{-j\Omega n}\\
-&=e^{j\Omega}+1+e^{-j\Omega}\\
-&=1+2\cos\Omega.
-\end{aligned}
+S(\Omega)=\sum_{n=-1}^{1}e^{-j\Omega n}=e^{j\Omega}+1+e^{-j\Omega}=1+2\cos\Omega.
 $$ {#eq-dtft-example-spectrum}
 
 Амплитудный спектр последовательности равен
@@ -577,12 +559,13 @@ $2\pi$, что согласуется с доказанным ранее сво�
 ```{python}
 #| label: fig-dtft-amplitude-spectrum
 #| fig-cap: "Амплитудный спектр дискретного прямоугольного импульса"
+#| echo: false
 from seisdsp.fourier import dtft
 
 omega = np.linspace(-3 * np.pi, 3 * np.pi, 2001)
 spectrum = dtft(samples, n, omega)
 
-with plt.rc_context({"font.size": 16, "lines.linewidth": 1.8}):
+with plt.rc_context({"font.size": 12, "lines.linewidth": 1.8}):
     fig, ax = plt.subplots(figsize=(6, 3.2))
 
     ax.plot(
@@ -608,8 +591,12 @@ with plt.rc_context({"font.size": 16, "lines.linewidth": 1.8}):
     ax.set_xlim(-3 * np.pi, 3 * np.pi)
     ax.set_ylim(0, 3.3)
     ax.grid(alpha=0.3)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.3),
-              fontsize=12, frameon=False)
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        fontsize=12,
+        frameon=False,
+    )
     fig.tight_layout()
     plt.show()
 ```
@@ -638,6 +625,7 @@ $\Omega=2\pi k$, где $k\in\mathbb{Z}$, и равны трём.
 ```{python}
 #| label: fig-dtft-reconstruction
 #| fig-cap: "Сравнение исходной и восстановленной последовательностей"
+#| echo: false
 
 from seisdsp.fourier import dtft, idtft
 
@@ -655,7 +643,7 @@ restored = idtft(spectrum, omega, n)
 error = np.max(np.abs(restored - samples))
 print(f"Максимальная погрешность восстановления: {error:.3e}")
 
-with plt.rc_context({"font.size": 16, "lines.linewidth": 1.8}):
+with plt.rc_context({"font.size": 12, "lines.linewidth": 1.8}):
     fig, ax = plt.subplots(figsize=(6, 2.8))
 
     # Исходные отсчёты
@@ -682,7 +670,12 @@ with plt.rc_context({"font.size": 16, "lines.linewidth": 1.8}):
     ax.set_yticks([0, 0.5, 1])
     ax.set_ylim(-0.15, 1.2)
     ax.grid(alpha=0.3)
-    ax.legend(fontsize=10, frameon=False)
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        fontsize=12,
+        frameon=False,
+    )
     fig.tight_layout()
     plt.show()
 ```
@@ -698,7 +691,7 @@ s[n]=
 1, & n=0,\\
 2, & n=1,\\
 -1, & n=2,\\
-0, & \text{иначе}.
+0, & n\notin\{0,1,2\}.
 \end{cases}
 $$
 
