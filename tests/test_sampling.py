@@ -36,6 +36,7 @@ def test_empty_samples():
     with pytest.raises(ValueError):
         sinc_reconstruct([0], [], 1)
 
+
 def test_bandlimited_signal_between_samples():
     # Спектр sinc²(8t) cos(2π·6t) ограничен частотой 14 Гц.
     # Частота отсчётов 40 Гц достаточна, но ряд усечён.
